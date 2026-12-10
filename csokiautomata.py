@@ -55,57 +55,71 @@ def visszajaro_cimletek(osszeg):
 # ---------------------------
 
 # PROGRAM
-menu_elem_kodok = menu_kodok()
+def main():
+    menu_elem_kodok = menu_kodok()
 
-# 1. Termék választás
-menu()
-valasz = int(input("\nMit szeretnél?: "))
-print(f"{'-' * 40}")
-
-while valasz not in menu_elem_kodok:
+    # 1. Termék választás
     menu()
     valasz = int(input("\nMit szeretnél?: "))
     print(f"{'-' * 40}")
 
-index = menu_elem_kodok.index(valasz)
+    while valasz not in menu_elem_kodok:
+        menu()
+        valasz = int(input("\nMit szeretnél?: "))
+        print(f"{'-' * 40}")
+
+    index = menu_elem_kodok.index(valasz)
 
 
-# 2. Készpénz befizetés
-subprocess.run(["cls"], shell=True)
-fizetendo_osszeg = menu_elemek[index][2]
+    # 2. Készpénz befizetés
+    subprocess.run(["cls"], shell=True)
+    fizetendo_osszeg = menu_elemek[index][2]
 
-print(f"A {menu_elemek[index][1]} ára {fizetendo_osszeg} Ft\n")
+    print(f"A {menu_elemek[index][1]} ára {fizetendo_osszeg} Ft\n")
 
-osszeg = int(input("Add meg a befizetés összegét!: "))
+    osszeg = int(input("Add meg a befizetés összegét!: "))
 
-while osszeg < fizetendo_osszeg:
-    print(f"Még hiányzik {fizetendo_osszeg - osszeg} Ft!")
-    osszeg += int(input("Add meg a befizetés összegét!: "))
+    while osszeg < fizetendo_osszeg:
+        print(f"Még hiányzik {fizetendo_osszeg - osszeg} Ft!")
+        osszeg += int(input("Add meg a befizetés összegét!: "))
 
-print(f"\n{Fore.GREEN}A befizetett összeg OK!{Fore.RESET}\n")
-input("Üss ENTER-t a folytatáshoz!")
-
-
-# 3. Termék kiadás
-subprocess.run(["cls"], shell=True)
-
-print(f"\n{Fore.RED}Vedd el a terméket!{Fore.RESET}\n")
-
-input("Üss ENTER-t a folytatáshoz!")
+    print(f"\n{Fore.GREEN}A befizetett összeg OK!{Fore.RESET}\n")
+    input("Üss ENTER-t a folytatáshoz!")
 
 
-# 4. Visszajáró készpénz kezelése
-subprocess.run(["cls"], shell=True)
+    # 3. Termék kiadás
+    subprocess.run(["cls"], shell=True)
 
-print(f"A {menu_elemek[index][1]} ára {fizetendo_osszeg} Ft.")
-print(f"Befizetett összeg: {osszeg} Ft")
-print(f"Max. 50 Ft-os címletig tudok visszadni!")
+    print(f"\n{Fore.RED}Vedd el a terméket!{Fore.RESET}\n")
 
-visszajaro = osszeg - fizetendo_osszeg
-visszajaro -= (visszajaro % 50)
+    input("Üss ENTER-t a folytatáshoz!")
 
-print(f"\n{Fore.GREEN}Visszajár: {visszajaro} Ft{Fore.RESET}")
 
-visszajaro_cimletek(visszajaro)
+    # 4. Visszajáró készpénz kezelése
+    subprocess.run(["cls"], shell=True)
 
-   
+    print(f"A {menu_elemek[index][1]} ára {fizetendo_osszeg} Ft.")
+    print(f"Befizetett összeg: {osszeg} Ft")
+    print(f"Max. 50 Ft-os címletig tudok visszadni!")
+
+    visszajaro = osszeg - fizetendo_osszeg
+    visszajaro -= (visszajaro % 50)
+
+    print(f"\n{Fore.GREEN}Visszajár: {visszajaro} Ft{Fore.RESET}")
+
+    visszajaro_cimletek(visszajaro)
+
+
+#main()
+
+print("csokiautomata: ", __name__)
+input()
+
+# main guard
+if __name__ == "__main__":
+    main()
+    #pass
+
+
+
+
